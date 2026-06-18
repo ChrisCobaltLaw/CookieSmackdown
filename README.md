@@ -1,7 +1,7 @@
 # Cookie Smackdown
 Hosted by Cobalt LLP.
 
-This is a simple hosted web app for your cookie contest.
+This is a simple hosted web app for your cookie contest. This updated build pins stable Next.js/React versions for Vercel deployment.
 
 Judges score each cookie on:
 - Originality: 1 to 7

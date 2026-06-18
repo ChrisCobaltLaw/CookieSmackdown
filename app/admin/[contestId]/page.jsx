@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { supabase } from '../../../lib/supabase';
 
-export default function AdminPage({ params }) {
+export default function AdminPage() {
+  const params = useParams();
   const contestId = params.contestId;
   const [contest, setContest] = useState(null);
   const [cookies, setCookies] = useState([]);
@@ -13,8 +15,8 @@ export default function AdminPage({ params }) {
 
   useEffect(() => {
     setOrigin(window.location.origin);
-    loadData();
-  }, []);
+    if (contestId) loadData();
+  }, [contestId]);
 
   async function loadData() {
     const { data: contestData } = await supabase.from('contests').select('*').eq('id', contestId).single();

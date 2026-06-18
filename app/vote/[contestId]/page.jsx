@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { supabase } from '../../../lib/supabase';
 
 const emptyScore = { originality: '', taste: '', uniformity: '', texture: '' };
 
-export default function VotePage({ params }) {
+export default function VotePage() {
+  const params = useParams();
   const contestId = params.contestId;
   const [contest, setContest] = useState(null);
   const [cookies, setCookies] = useState([]);
@@ -14,7 +16,7 @@ export default function VotePage({ params }) {
   const [status, setStatus] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => { loadData(); }, []);
+  useEffect(() => { if (contestId) loadData(); }, [contestId]);
 
   async function loadData() {
     const { data: contestData } = await supabase.from('contests').select('*').eq('id', contestId).single();

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { supabase } from '../../../lib/supabase';
 
 function average(items, field) {
@@ -34,19 +35,21 @@ function calculateResults(cookies, scores) {
   });
 }
 
-export default function ResultsPage({ params }) {
+export default function ResultsPage() {
+  const params = useParams();
   const contestId = params.contestId;
   const [contest, setContest] = useState(null);
   const [results, setResults] = useState([]);
   const [rawScores, setRawScores] = useState([]);
 
   useEffect(() => {
+    if (!contestId) return;
     loadResults();
     const channel = supabase.channel(`results-${contestId}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'scores', filter: `contest_id=eq.${contestId}` }, loadResults)
       .subscribe();
     return () => { supabase.removeChannel(channel); };
-  }, []);
+  }, [contestId]);
 
   async function loadResults() {
     const { data: contestData } = await supabase.from('contests').select('*').eq('id', contestId).single();
