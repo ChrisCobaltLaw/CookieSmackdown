@@ -81,11 +81,11 @@ const NOTICE_KEY='cs2-cookie-notice-v1';
 function cookieNotice(){
   try{if(localStorage.getItem(NOTICE_KEY)==='accepted')return Promise.resolve();}catch{}
   return new Promise(resolve=>{
-    const accept=E('button',{type:'button',class:'full'},'Accept All');
+    const accept=E('button',{type:'button',class:'full'},'Accept All Cookies');
     const status=E('p',{class:'muted',role:'status'});
     const dialog=E('dialog',{class:'cookie-notice', 'aria-labelledby':'cookie-notice-title','aria-describedby':'cookie-notice-copy'},
       E('h2',{id:'cookie-notice-title'},'Cookie Notice'),
-      E('p',{id:'cookie-notice-copy'},'This contest uses cookies.  Not those ones.  The ones that you eat.  By clicking accept all or continuing to use or navigate this site, you agree to eat cookies and have a good time.'),accept,status);
+      E('div',{id:'cookie-notice-copy'},E('p',{},'This contest uses cookies and other snacking technologies to enhance your tasting experience. Cookies may be collected, transferred to your plate, shared with third parties, and processed by your digestive system.'),E('p',{},'By clicking “Accept All Cookies,” you consent to these activities.')),accept,status);
     dialog.addEventListener('cancel',e=>e.preventDefault());
     accept.addEventListener('click',()=>{
       try{localStorage.setItem(NOTICE_KEY,'accepted');if(localStorage.getItem(NOTICE_KEY)!=='accepted')throw Error();}catch{status.textContent='Your browser could not remember acceptance. Enable browser storage and try again.';return;}
