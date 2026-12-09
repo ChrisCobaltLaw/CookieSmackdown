@@ -3,3 +3,4 @@
 @media print{.qr-grid.print-single{grid-template-columns:1fr}.qr-grid.print-single .qr-card:not(.print-selected){display:none!important}.qr-grid.print-single .print-selected{max-width:120mm;margin:0 auto;width:100%}}
 
 .cookie-notice{width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;border:1px solid #d8e0e8;border-radius:16px;padding:24px;background:white;color:#182c40;box-shadow:0 12px 48px #182c4040}.cookie-notice::backdrop{background:rgba(12,27,45,.65)}.cookie-notice h2{color:#005baa}.cookie-notice p{margin:12px 0 20px}.cookie-notice p:empty{display:none}.cookie-notice button{margin-top:8px}@media(max-width:480px){.cookie-notice{padding:20px}}
+#manual-cookie{width:100%;font:inherit;padding:12px;border:1px solid #a5bdd4;border-radius:8px;background:white;color:#182c40}#manual-cookie:focus-visible{outline:3px solid #adcb24;outline-offset:3px}#manual-cookie:disabled{opacity:.65}
